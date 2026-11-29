@@ -95,6 +95,9 @@ The following are outside the scope of this document:
 - Evaluation of attestation evidence other than certificates, such as measurements, Entity
   Attestation Tokens, and reference values.
 - Determination of certificate revocation status.
+- Checks that involve more than one certificate chain, such as a comparison of the certificate
+  chains in the certificate slots of a device. The checker evaluates one certificate chain at a
+  time.
 - The individual rules that the checker evaluates. Each rule is traceable to a clause of a
   reference specification, and the rules are to be specified separately once these high-level
   requirements are agreed upon and approved.
