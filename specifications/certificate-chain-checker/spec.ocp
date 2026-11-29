@@ -197,7 +197,7 @@ and states how the checker treats an item that the user does not declare.
 
 | Context Item             | Description                                                                                                | When Not Declared                                                          |
 | :----------------------- | :--------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| Reference specifications | The specifications from @tbl:reference-specifications to apply, and the version of each.                   | Not inferred. Only the specifications that are always applied are applied. |
+| Reference specifications | The specifications from @tbl:reference-specifications to apply, and one or more versions of each.          | Not inferred. Only the specifications that are always applied are applied. |
 | Certificate model        | The SPDM certificate model of the chain: DeviceCert, AliasCert, or GenericCert.                            | Inferred.                                                                  |
 | SPDM role                | Whether the chain belongs to an SPDM Requester or an SPDM Responder.                                       | Rules that depend on it are not evaluated.                                 |
 | Certificate slot         | The SPDM certificate slot that holds the chain.                                                            | Rules that depend on it are not evaluated.                                 |
@@ -229,13 +229,18 @@ value.
       of SPDM, as versions 1.0 and 1.1 have only the DeviceCert model.
 - `Context_Version_Default`: When the user selects a reference specification without declaring its
   version, the checker shall apply the latest version of that specification that it implements.
+- `Context_Versions`: When the user selects more than one version of a reference specification, the
+  checker shall evaluate the certificate chain against each of those versions.
+    - Rationale: A certificate chain can be made for more than one version of a reference
+      specification, such as versions 1.2 and 1.3 of SPDM, and then the requirements of each of
+      those versions apply to it.
 - `Context_Unsupported`: If the user declares a value for a context item that the checker does not
   implement, such as a version of a reference specification, then the checker shall report that the
   evaluation cannot be performed, together with the reason, and end the evaluation.
     - Rationale: Silently substituting another value would produce findings against requirements
       that the user did not ask for.
 - `Context_Invalid`: If the user declares a value for a context item that is not a value of that
-  item, that the applied version of a reference specification does not define, or that names a
+  item, that an applied version of a reference specification does not define, or that names a
   certificate that the input does not hold, then the checker shall report that the evaluation
   cannot be performed, together with the reason, and end the evaluation.
     - Rationale: An example of a value that an applied version does not define is the AliasCert
@@ -362,8 +367,9 @@ warning, not evaluated, or information.
     - Rationale: A device vendor that corrects one violation should not have to run the checker
       again to discover the next one.
 - `Report_Finding`: The checker shall identify, for each finding, its severity and the certificate
-  or other part of the input that it applies to and, for each finding that a rule produced, the rule
-  and the reference specification and clause that the rule is drawn from.
+  or other part of the input that it applies to and, for each finding that a rule produced, the
+  rule, the reference specification and clause that the rule is drawn from, and each version of
+  that reference specification under which the rule produced the finding.
 - `Report_Error`: When a finding arises from a requirement that a reference specification states as
   mandatory, the checker shall report the finding as an error.
 - `Report_Warning`: When a finding arises from a requirement that a reference specification states
@@ -384,7 +390,7 @@ warning, not evaluated, or information.
   information.
 - `Report_Context`: The checker shall include in its report the value that it used for each context
   item and whether that value was declared, inferred, or a default.
-    - Rationale: The context includes the reference specifications that were applied, the version
+    - Rationale: The context includes the reference specifications that were applied, the versions
       of each, and the validation time. A report cannot be interpreted or reproduced without them.
 - `Report_Machine_Readable`: When the user requests machine-readable output, the checker shall
   produce its report in a documented machine-readable format.
