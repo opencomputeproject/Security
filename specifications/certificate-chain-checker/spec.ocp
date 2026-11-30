@@ -295,6 +295,13 @@ value.
   certificate in the chain as the trust anchor and report that it did so.
     - Rationale: A device vendor often checks a certificate chain before the root certificate is
       available. The report states which certificate the chain was validated against.
+- `Chain_Trust_Anchor_Content`: The checker shall evaluate the encoding and content of the trust
+  anchor as it evaluates those of a certificate in the chain, whether the trust anchor is declared
+  or is the first certificate in the chain.
+    - Rationale: The certification path validation procedure takes the trust anchor as an input and
+      does not evaluate its content, and so a trust anchor that violates a reference specification
+      would otherwise not be reported. A certificate chain can begin below the root certificate,
+      which is then available to the checker only as a declared trust anchor.
 - `Chain_Validation_Time`: When the user declares a validation time, the checker shall evaluate
   certificate validity periods at the declared time.
 - `Chain_No_Validation_Time`: While no validation time is declared, the checker shall use the time
@@ -339,7 +346,8 @@ value.
     - Rationale: Some requirements cannot be evaluated on one certificate alone. An example is a
       requirement that an object identifier is present only in certain certificates of the chain.
 - `Content_Certificate_Role`: The checker shall report the certificate role, as defined by each
-  applied specification, that it assigned to each certificate in the chain.
+  applied specification, that it assigned to each certificate in the chain and to a declared trust
+  anchor.
     - Rationale: Reference specifications place different requirements on a certificate depending on
       its role in the chain, for example Device Certificate CA or Alias Certificate. The user needs
       to see how the checker classified each certificate in order to interpret the findings.
@@ -369,10 +377,11 @@ warning, not evaluated, or information.
 - `Report_All`: The checker shall report every violation that it detects during an evaluation.
     - Rationale: A device vendor that corrects one violation should not have to run the checker
       again to discover the next one.
-- `Report_Finding`: The checker shall identify, for each finding, its severity and the certificate
-  or other part of the input that it applies to and, for each finding that a rule produced, the
-  rule, the reference specification and clause that the rule is drawn from, and each version of
-  that reference specification under which the rule produced the finding.
+- `Report_Finding`: The checker shall identify, for each finding, its severity and the
+  certificate, declared trust anchor, or other part of the input that it applies to and, for each
+  finding that a rule produced, the rule, the reference specification and clause that the rule is
+  drawn from, and each version of that reference specification under which the rule produced the
+  finding.
 - `Report_Error`: When a finding arises from a requirement that a reference specification states as
   mandatory, the checker shall report the finding as an error.
 - `Report_Warning`: When a finding arises from a requirement that a reference specification states
