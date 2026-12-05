@@ -107,42 +107,31 @@ The following are outside the scope of this document:
 
 # Reference Specifications
 
-@tbl:reference-specifications lists the specifications that the checker evaluates certificate chains
-against. A specification that is always applied governs every X.509 certificate. A specification
-that is applied when selected governs only the devices that claim conformance to it, and so it is
-the user who selects it. A specification that is applied with another specification is one that the
-other specification requires, and so it is applied whenever the other specification is applied.
+The checker evaluates certificate chains against reference specifications, which are published
+specifications that state requirements on X.509 certificates and certificate chains. A reference
+specification is applied in one or more of the following ways:
 
-| Specification                                                                    | Subject                                                       | Applied       |
-| :------------------------------------------------------------------------------- | :------------------------------------------------------------ | :------------ |
-| IETF RFC 5280 [@{ietf-rfc5280}]                                                       | Certificate profile and certification path validation         | Always        |
-| ITU-T X.690 [@{itu-t-x690}]                                                      | Distinguished Encoding Rules (DER)                            | Always        |
-| IETF RFC 3279 [@{ietf-rfc3279}]                                                       | RSA public keys, RSA signatures, and ECDSA signatures         | Always        |
-| IETF RFC 4055 [@{ietf-rfc4055}]                                                       | RSASSA-PSS, and RSA signatures with SHA-2                     | Always        |
-| IETF RFC 5480 [@{ietf-rfc5480}]                                                       | Elliptic curve public keys                                    | Always        |
-| IETF RFC 5758 [@{ietf-rfc5758}]                                                       | ECDSA signatures with SHA-2                                   | Always        |
-| IETF RFC 8410 [@{ietf-rfc8410}]                                                       | Ed25519 and Ed448                                             | Always        |
-| IETF RFC 9881 [@{ietf-rfc9881}]                                                       | ML-DSA                                                        | Always        |
-| DMTF DSP0274 [@{dmtf-dsp0274}]                                                        | SPDM certificate and certificate chain requirements           | When selected |
-| TCG DICE Attestation Architecture [@{tcg-dice-attestation-architecture}]             | Certificate extensions that convey evidence                   | When selected |
-| TCG DICE Concise Evidence Binding for SPDM [@{tcg-dice-concise-evidence-binding-for-spdm}] | Certificate requirements for SPDM and DICE certificate models | When selected |
-| TCG DICE Certificate Profiles [@{tcg-dice-certificate-profiles}]                     | Certificate profiles and policy object identifiers            | When selected |
-| OCP Attestation of System Components [@{ocp-attestation}]                            | Certificate chain requirements for attester devices           | When selected |
-| NSA Commercial National Security Algorithm (CNSA) Suite [@{nsa-cnsa}]                | Algorithms and key sizes of public keys and signatures        | When selected, or with Attestation of System Components |
+- Always. A specification that governs every X.509 certificate is always applied. Such
+  specifications include the certificate profile and certification path validation of RFC 5280
+  [@{ietf-rfc5280}], the Distinguished Encoding Rules (DER) of ITU-T X.690 [@{itu-t-x690}], and the
+  RFCs that define the algorithms that X.509 certificates use for public keys and signatures, to
+  which RFC 5280 refers.
+- When selected. A specification that governs only the devices that claim conformance to it is
+  applied when the user selects it. Such specifications include those of a protocol that conveys
+  certificate chains, such as SPDM [@{dmtf-dsp0274}], those of the certificates that convey the
+  identity and attestation of a device, such as the TCG DICE specifications, and those of the
+  requirements on the certificate chains of a class of devices, such as OCP Attestation of System
+  Components [@{ocp-attestation}].
+- With another specification. A specification that another reference specification requires of
+  every device that conforms to it is applied whenever that specification is applied. For example,
+  Attestation of System Components requires the keys of a device to follow the NSA Commercial
+  National Security Algorithm (CNSA) Suite [@{nsa-cnsa}], a policy on algorithms and key sizes that
+  a user can also select by itself.
 
-Table: Reference Specifications {#tbl:reference-specifications}
-
-The versions of each specification that the checker implements are identified together with the
-rules.
-
-The CNSA Suite is a policy on the algorithms and key sizes that national security systems use.
-Attestation of System Components requires the keys of a device to follow it, and so the checker
-applies the CNSA Suite whenever Attestation of System Components is applied. A user can also select
-the CNSA Suite by itself, for a device that does not claim conformance to Attestation of System
-Components. The checker evaluates the algorithms and key sizes of the public keys and signatures in
-a certificate chain against the CNSA Suite. RFC 8603 [@{rfc8603}] states the requirements of
-version 1.0 of the suite for certificates. The requirements of RFC 8603 on the other fields and
-extensions of a certificate are outside the scope of the checker.
+This document refers to reference specifications by kind and does not list them, so that a
+reference specification can be added to the checker or removed from it without a change to these
+requirements. The reference specifications that the checker implements, the versions of each, and
+the way in which each is applied are identified together with the rules.
 
 # Inputs
 
@@ -201,7 +190,7 @@ and states how the checker treats an item that the user does not declare.
 
 | Context Item             | Description                                                                                                | When Not Declared                                                          |
 | :----------------------- | :--------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| Reference specifications | The specifications from @tbl:reference-specifications to apply, and one or more versions of each.          | Not inferred. Only the specifications that are always applied are applied. |
+| Reference specifications | The reference specifications to apply, and one or more versions of each.                                   | Not inferred. Only the specifications that are always applied are applied. |
 | Certificate model        | The SPDM certificate model of the chain: DeviceCert, AliasCert, or GenericCert.                            | Inferred.                                                                  |
 | SPDM role                | Whether the chain belongs to an SPDM Requester or an SPDM Responder.                                       | Rules that depend on it are not evaluated.                                 |
 | Certificate slot         | The SPDM certificate slot that holds the chain.                                                            | Rules that depend on it are not evaluated.                                 |
@@ -321,16 +310,14 @@ value.
 
 ## Certificate Content
 
-- `Content_Always`: The checker shall evaluate every certificate chain against the reference
-  specifications that @tbl:reference-specifications marks as always applied.
+- `Content_Always`: The checker shall evaluate every certificate chain against each reference
+  specification that is always applied.
 - `Content_Selected`: While a reference specification is selected, the checker shall evaluate the
   certificate chain against that specification.
 - `Content_Applied_With`: While a reference specification is applied, the checker shall evaluate
-  the certificate chain against each reference specification that @tbl:reference-specifications
-  states is applied with it.
-    - Rationale: Attestation of System Components requires the keys of a device to follow the CNSA
-      Suite. A device vendor who selects Attestation of System Components does not then need to
-      select the CNSA Suite as well.
+  the certificate chain against each reference specification that is applied with it.
+    - Rationale: A device vendor who selects a reference specification does not then need to
+      select as well each specification that it requires of every device that conforms to it.
 - `Content_Disable_Rule`: The checker shall allow the user to disable a rule by its identifier.
     - Rationale: A device vendor can decide not to follow a requirement of a reference
       specification, for example where two specifications conflict.
@@ -500,16 +487,6 @@ resolution or a decision to record it in the rules, before the corresponding rul
 - Version of the CNSA Suite. Attestation of System Components requires keys to follow the guidance
   of the CNSA Suite on algorithms and key sizes, and does not state a version of the suite. It was
   published before version 2.0 of the suite, and its reference is to the suite as it was then.
-
-### Specifications Under Consideration
-
-The following are candidates for @tbl:reference-specifications.
-
-- The RFCs that define further algorithms for X.509, such as RFC 9909 for SLH-DSA.
-- The Caliptra specification, which defines the fields of each certificate in its certificate chain.
-- The Server iRoT Profile for DPE, which defines requirements for embedded CA certificates and
-  leaf certificates. The profile is a draft, and it is a candidate once it is published.
-- The PCI Express Base Specification, for devices that implement CMA-SPDM or TDISP.
 
 ### Other
 
