@@ -182,8 +182,10 @@ specification is applied in one or more of the following ways:
 ## Context
 
 Many requirements in the reference specifications depend on information that is not present in the
-certificate chain. This information is referred to as context. @tbl:context lists the context items
-and states how the checker treats an item that the user does not declare.
+certificate chain. This information is referred to as context. @tbl:context lists the minimum set of
+context items, and states how the checker treats an item that the user does not declare. Lower-level
+requirements can add context items, for example for a reference specification that is added to the
+checker, and state how the checker treats each item that they add when the user does not declare it.
 
 | Context Item             | Description                                                                                                | When Not Declared                                                          |
 | :----------------------- | :--------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
@@ -207,12 +209,12 @@ A rule depends on an item only where the value of the item changes the findings 
 a rule whose findings are the same for every value of an item is evaluated when the item has no
 value.
 
-- `Context_Declare`: The checker shall allow the user to declare each context item in @tbl:context.
+- `Context_Declare`: The checker shall allow the user to declare each context item.
 - `Context_Declared`: When the user declares a context item, the checker shall use the declared
   value.
-- `Context_Inferred`: While a context item that @tbl:context marks as inferred is not declared, and
-  the certificate chain and the rest of the context determine the value of that item unambiguously,
-  the checker shall use the value that they determine.
+- `Context_Inferred`: While a context item that is marked as inferred is not declared, and the
+  certificate chain and the rest of the context determine the value of that item unambiguously, the
+  checker shall use the value that they determine.
     - Rationale: Inference keeps the common case short for the user. The report states that the
       value was inferred, which allows the user to detect a case where the checker inferred
       something other than what was intended. An example of the rest of the context is the version
