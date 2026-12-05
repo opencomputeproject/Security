@@ -102,6 +102,8 @@ The following are outside the scope of this document:
 - The individual rules that the checker evaluates. Each rule is traceable to a clause of a
   reference specification, and the rules are to be specified separately once these high-level
   requirements are agreed upon and approved.
+- The individual reference specifications and versions that the checker implements, which are
+  identified together with the rules.
 - The design and implementation of the checker, including its programming language, libraries, and
   command syntax.
 
@@ -127,11 +129,6 @@ specification is applied in one or more of the following ways:
   Attestation of System Components requires the keys of a device to follow the NSA Commercial
   National Security Algorithm (CNSA) Suite [@{nsa-cnsa}], a policy on algorithms and key sizes that
   a user can also select by itself.
-
-This document refers to reference specifications by kind and does not list them, so that a
-reference specification can be added to the checker or removed from it without a change to these
-requirements. The reference specifications that the checker implements, the versions of each, and
-the way in which each is applied are identified together with the rules.
 
 # Inputs
 
