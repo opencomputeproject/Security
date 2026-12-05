@@ -93,8 +93,9 @@ is to be trusted.
 
 The following are outside the scope of this document:
 
-- Evaluation of attestation evidence other than certificates, such as measurements, Entity
-  Attestation Tokens, and reference values.
+- Evaluation of attestation evidence against reference values.
+- Checks that compare elements of the certificate chain with attestation evidence. An example is
+  whether the `ueid` claim of an Entity Attestation Token matches the UEID in a certificate.
 - Determination of certificate revocation status.
 - Checks that involve more than one certificate chain, such as a comparison of the certificate
   chains in the certificate slots of a device. The checker evaluates one certificate chain at a
