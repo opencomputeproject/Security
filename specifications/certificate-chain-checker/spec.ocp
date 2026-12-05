@@ -228,10 +228,12 @@ value.
       specification, such as versions 1.2 and 1.3 of SPDM, and then the requirements of each of
       those versions apply to it.
 - `Context_Unsupported`: If the user declares a value for a context item that the checker does not
-  implement, such as a version of a reference specification, then the checker shall report that the
-  evaluation cannot be performed, together with the reason, and end the evaluation.
+  implement, then the checker shall report that the evaluation cannot be performed, together with
+  the reason, and end the evaluation.
     - Rationale: Silently substituting another value would produce findings against requirements
       that the user did not ask for.
+    - Example: A version of a reference specification that the checker does not implement is such a
+      value.
 - `Context_Invalid`: If the user declares a value for a context item that is not a value of that
   item, that an applied version of a reference specification does not define, or that names a
   certificate that the input does not hold, then the checker shall report that the evaluation
