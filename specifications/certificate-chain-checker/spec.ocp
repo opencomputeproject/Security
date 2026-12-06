@@ -416,9 +416,11 @@ warning, not evaluated, or information.
 - `Report_Result`: When an evaluation ends, the checker shall indicate to the process that invoked
   it which one of the following applies: the evaluation could not be performed; a finding was
   reported as an error; no finding was reported as an error but a finding was reported as not
-  evaluated; or no finding was reported as an error or as not evaluated.
+  evaluated; no finding was reported as an error or as not evaluated, and the user disabled a rule
+  for the whole chain, for a certificate, or for a declared trust anchor; or none of these.
     - Rationale: A process that only learns whether an error was reported would treat a rule that
-      was not evaluated, or a signature that was not verified, as a success.
+      was not evaluated, or a signature that was not verified, as a success. Nor could it tell an
+      evaluation in which the user disabled a rule from one in which every rule was enabled.
 - `Report_Warnings_As_Errors`: When the user requests that warnings are treated as errors, the
   checker shall determine which case of `Report_Result` applies as if each finding that is
   reported as a warning were reported as an error.
