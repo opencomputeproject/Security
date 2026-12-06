@@ -70,16 +70,16 @@ Table: Revision History {#tbl:revision-history}
 # Introduction
 
 Device vendors generate certificate chains that must satisfy several specifications at once,
-including RFC 5280 [@{ietf-rfc5280}], SPDM [@{dmtf-dsp0274}], and the TCG DICE specifications. A
-certificate chain that violates one of these specifications, for example through a missing extension
-or an encoding that is not valid DER, is often discovered late, when a Verifier rejects the chain of
-a device that has already been manufactured. This document specifies high-level requirements for a
-certificate chain checker, named `ocp-certificate-chain-checker`, that a device vendor can run on a
-certificate chain to find such violations before a device ships, or before an update to a device
-that alters its certificate chain is released.
+including IETF RFC 5280 [@{ietf-rfc5280}], DMTF SPDM [@{dmtf-dsp0274}], and the TCG DICE
+specifications. A certificate chain that violates one of these specifications, for example through a
+missing or incorrectly encoded extension, is often discovered late, when a Verifier rejects the
+certificate chain of a device that has already been manufactured. This document specifies high-level
+requirements for a certificate chain checker, named `ocp-certificate-chain-checker`, that a device
+vendor can run on a certificate chain to find such violations before a device ships, or before an
+update to a device that alters its certificate chain is released.
 
 The checker is standalone, meaning that the certificate chain itself is its primary input and that
-it does not need access to the device that the chain belongs to.
+it does not need access to the device that contains the certificate chain.
 
 ## Scope
 
@@ -254,12 +254,13 @@ value.
       a Verifier may reject a certificate that is not DER-encoded.
     - Source: [@{itu-t-x690}] and [@{dmtf-dsp0274}], certificates and certificate chains.
 - `Encoding_ASN1_Definition`: If a certificate violates a DER rule that depends on the ASN.1
-  definition of the encoded component, such as the rule that a component whose value is equal to
-  its default value is not encoded, then the checker shall report an error.
-    - Rationale: Violations of this rule have occurred in device certificate chains. Such rules can
+  definition of the encoded component, then the checker shall report an error.
+    - Rationale: Violations of this type have occurred in device certificate chains. Such rules can
       only be evaluated by a checker that applies the ASN.1 definition of each component, which
       many certificate parsers do not.
-    - Source: [@{itu-t-x690}], clause 11.5.
+    - Source: [@{itu-t-x690}], clauses 11.2, 11.5, and 11.6.
+    - Example: An ASN.1 component, whose value is equal to its default value, is present in a
+      certificate and the checker reports it as a DER encoding error.
 - `Encoding_Extension`: If the value of an extension that an applied specification defines is not
   encoded according to the ASN.1 definition of that extension, then the checker shall report an
   error.
@@ -431,7 +432,7 @@ warning, not evaluated, or information.
 # Operation
 
 - `Operation_Standalone`: The checker shall evaluate a certificate chain without communicating with
-  the device that the chain belongs to.
+  the device that contains the certificate chain.
 - `Operation_Offline`: The checker shall evaluate a certificate chain without access to a network.
     - Rationale: Build and manufacturing environments are often isolated, and a result should not
       depend on the availability of an external service.
