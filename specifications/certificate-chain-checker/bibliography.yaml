@@ -1,0 +1,28 @@
+references:
+  - id: "ietf-rfc5280"
+    title: "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"
+    publisher: "IETF"
+    issued:
+      year: 2008
+      month: 5
+    url: "https://www.rfc-editor.org/rfc/rfc5280.html"
+  - id: "itu-t-x690"
+    title: "Information technology - ASN.1 encoding rules: Specification of Basic Encoding Rules (BER), Canonical Encoding Rules (CER) and Distinguished Encoding Rules (DER)"
+    publisher: "ITU-T"
+    url: "https://www.itu.int/rec/T-REC-X.690"
+  - id: "tcg-dice"
+    title: "DICE Work Group"
+    publisher: "Trusted Computing Group"
+    url: "https://www.trustedcomputinggroup.org/work-groups/dice"
+  - id: "dmtf-dsp0274"
+    title: "Security Protocol and Data Model (SPDM) Specification"
+    publisher: "DMTF"
+    url: "https://www.dmtf.org/dsp/DSP0274"
+  - id: "ocp-attestation"
+    title: "Attestation of System Components; Requirements and Recommendations"
+    publisher: "Open Compute Project"
+    url: "https://www.opencompute.org/documents/attestation-v1-0-20201104-pdf"
+  - id: "nsa-cnsa"
+    title: "Commercial National Security Algorithm (CNSA) Suite"
+    publisher: "National Security Agency"
+    url: "https://apps.nsa.gov/iaarchive/programs/iad-initiatives/cnsa-suite.cfm"
