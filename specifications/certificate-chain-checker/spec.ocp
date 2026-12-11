@@ -5,6 +5,8 @@ type: BASE
 project: Security
 authors: [(See Acknowledgements section)]
 bibliography: bibliography.yaml
+lotTitle: |
+  # List of Tables {#list-of-tables}
 ...
 ---
 
