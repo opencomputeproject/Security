@@ -36,8 +36,8 @@ The Contributors of this Specification would like to acknowledge the following:
 
 ## Openness
 
-The requirements are developed in the open within the OCP Security Project, and the checks that
-they call for are drawn from publicly available specifications.
+The requirements are developed in the open within the OCP Security Project, and the checks that they
+call for are drawn from publicly available specifications.
 
 ## Efficiency
 
@@ -86,10 +86,10 @@ it does not need access to the device that contains the certificate chain.
 The checker targets certificate chains for devices in data centers, such as the device identity and
 attestation certificate chains that an SPDM Responder returns.
 
-The checker is intended for a device vendor, who runs it to confirm that the certificate chains
-that the vendor generates conform to the reference specifications. The checker is not a Verifier,
-and it is not intended to be run by a Verifier in production. It does not decide whether a device
-is to be trusted.
+The checker is intended for a device vendor, who runs it to confirm that the certificate chains that
+the vendor generates conform to the reference specifications. The checker is not a Verifier, and it
+is not intended to be run by a Verifier in production. It does not decide whether a device is to be
+trusted.
 
 The following are outside the scope of this document:
 
@@ -100,9 +100,9 @@ The following are outside the scope of this document:
 - Checks that involve more than one certificate chain, such as a comparison of the certificate
   chains in the certificate slots of a device. The checker evaluates one certificate chain at a
   time.
-- The individual rules that the checker evaluates. Each rule is traceable to a clause of a
-  reference specification, and the rules are to be specified separately once these high-level
-  requirements are agreed upon and approved.
+- The individual rules that the checker evaluates. Each rule is traceable to a clause of a reference
+  specification, and the rules are to be specified separately once these high-level requirements are
+  agreed upon and approved.
 - The individual reference specifications and versions that the checker implements, which are
   identified together with the rules.
 - The design and implementation of the checker, including its programming language, libraries, and
@@ -125,8 +125,8 @@ specification is applied in one or more of the following ways:
   identity and attestation of a device, such as the TCG DICE specifications, and those of the
   requirements on the certificate chains of a class of devices, such as OCP Attestation of System
   Components [@{ocp-attestation}].
-- With another specification. A specification that another reference specification requires of
-  every device that conforms to it is applied whenever that specification is applied. For example,
+- With another specification. A specification that another reference specification requires of every
+  device that conforms to it is applied whenever that specification is applied. For example,
   Attestation of System Components requires the keys of a device to follow the NSA Commercial
   National Security Algorithm (CNSA) Suite [@{nsa-cnsa}], a policy on algorithms and key sizes that
   a user can also select by itself.
@@ -151,9 +151,9 @@ specification is applied in one or more of the following ways:
   chain format, the checker shall evaluate the fields that precede the certificates.
     - Source: [@{dmtf-dsp0274}], certificate chain format.
     - Rationale: The `Length` and `RootHash` fields are generated separately from the certificates
-      and can be incorrect. The requirements on these fields are requirements of DSP0274 and
-      depend on its version, and so the fields are evaluated when DSP0274 is applied. When it is
-      not applied, `Content_Unselected_Specification` reports that it is not.
+      and can be incorrect. The requirements on these fields are requirements of DSP0274 and depend
+      on its version, and so the fields are evaluated when DSP0274 is applied. When it is not
+      applied, `Content_Unselected_Specification` reports that it is not.
 - `Input_Order`: The checker shall treat the first certificate in the input as the certificate
   closest to the root, and the last certificate of a complete chain as the leaf certificate.
     - Source: [@{dmtf-dsp0274}], certificates and certificate chains.
@@ -167,8 +167,8 @@ specification is applied in one or more of the following ways:
       requirement such an input would produce an error for every certificate, none of which names
       the cause.
 - `Input_Reverse_Order_SPDM`: While DSP0274 is applied, if the certificates in the input form a
-  chain only when taken in the reverse order, then the checker shall report the reversed order as
-  an error.
+  chain only when taken in the reverse order, then the checker shall report the reversed order as an
+  error.
     - Source: [@{dmtf-dsp0274}], certificates and certificate chains.
     - Rationale: The order of `Input_Order` is a requirement of SPDM. The other reference
       specifications do not state an order, and so the reversed order is reported for information
@@ -236,11 +236,11 @@ value.
       value.
 - `Context_Invalid`: If the user declares a value for a context item that is not a value of that
   item, that an applied version of a reference specification does not define, or that names a
-  certificate that the input does not hold, then the checker shall report that the evaluation
-  cannot be performed, together with the reason, and end the evaluation.
+  certificate that the input does not hold, then the checker shall report that the evaluation cannot
+  be performed, together with the reason, and end the evaluation.
     - Rationale: An example of a value that an applied version does not define is the AliasCert
-      model with version 1.1 of SPDM, as that model begins in version 1.2. A rule would otherwise
-      be evaluated for a value that the applied version does not have.
+      model with version 1.1 of SPDM, as that model begins in version 1.2. A rule would otherwise be
+      evaluated for a value that the applied version does not have.
 
 # Checks
 
@@ -257,8 +257,8 @@ value.
   definition of the encoded component, then the checker shall report an error.
     - Source: [@{itu-t-x690}], clauses 11.2, 11.5, and 11.6.
     - Rationale: Violations of this type have occurred in device certificate chains. Such rules can
-      only be evaluated by a checker that applies the ASN.1 definition of each component, which
-      many certificate parsers do not.
+      only be evaluated by a checker that applies the ASN.1 definition of each component, which many
+      certificate parsers do not.
     - Example: An ASN.1 component, whose value is equal to its default value, is present in a
       certificate and the checker reports it as a DER encoding error.
 - `Encoding_Extension`: If the value of an extension that an applied specification defines is not
@@ -274,8 +274,8 @@ value.
   `Chain_Path_Constraint` covers, then the checker shall report an error for each step that fails
   and continue the procedure as if no step had failed.
     - Source: [@{ietf-rfc5280}], section 6.
-    - Rationale: The procedure in RFC 5280 terminates at the first step that fails, which would
-      hide every violation after it. A step that needs the contents of a certificate that cannot be
+    - Rationale: The procedure in RFC 5280 terminates at the first step that fails, which would hide
+      every violation after it. A step that needs the contents of a certificate that cannot be
       decoded, such as the verification of a signature with the public key of that certificate, is
       reported as not evaluated, according to `Report_Not_Evaluated`. The certificate itself is
       reported as an error, according to `Input_Malformed_Certificate`. A step that checks a
@@ -370,15 +370,15 @@ value.
   anyPolicy.
     - Source: [@{ietf-rfc5280}], sections 6.1.2 and 6.1.3.
     - Rationale: The certification path validation procedure begins the valid policy tree with a
-      single node whose valid policy is anyPolicy, and it processes the certificate policies and
-      the policy mappings of the certificates in the certification path, which does not include
-      the trust anchor. The certificate policies extension and the policy mappings extension of
-      the trust anchor, whether present or absent, therefore do not change the valid policy tree.
-      Where the trust anchor contains the certificate policies extension, the extension would
-      limit the policies that are valid for the certificate chain, which
-      `Chain_Path_Validation_Inputs` does not do. Where it does not, processing it as a
-      certificate in the chain would make the valid policy tree NULL (section 6.1.3, step (e)),
-      and no `requireExplicitPolicy` value that requires an explicit policy could then be met.
+      single node whose valid policy is anyPolicy, and it processes the certificate policies and the
+      policy mappings of the certificates in the certification path, which does not include the
+      trust anchor. The certificate policies extension and the policy mappings extension of the
+      trust anchor, whether present or absent, therefore do not change the valid policy tree. Where
+      the trust anchor contains the certificate policies extension, the extension would limit the
+      policies that are valid for the certificate chain, which `Chain_Path_Validation_Inputs` does
+      not do. Where it does not, processing it as a certificate in the chain would make the valid
+      policy tree NULL (section 6.1.3, step (e)), and no `requireExplicitPolicy` value that requires
+      an explicit policy could then be met.
     - Example: Where a device vendor declares an intermediate certificate as the trust anchor, such
       as one that is generated in ROM, neither the certificate policies extension of that
       certificate nor its absence makes the valid policy tree NULL for the certificates that follow
@@ -390,8 +390,8 @@ value.
   of the evaluation as the validation time and report that it did so.
     - Rationale: The report of such an evaluation depends on when the evaluation is performed. A
       user who needs a reproducible report declares the validation time. If the time of the
-      evaluation is not available, the validation time has no value, and the rules that depend on
-      it are not evaluated.
+      evaluation is not available, the validation time has no value, and the rules that depend on it
+      are not evaluated.
 - `Chain_Unsupported_Algorithm`: If a certificate is signed with an algorithm that the checker does
   not implement, then the checker shall report the signature on that certificate as not evaluated.
 
@@ -401,23 +401,23 @@ value.
   specification that is always applied.
 - `Content_Selected`: While a reference specification is selected, the checker shall evaluate the
   certificate chain against that specification.
-- `Content_Applied_With`: While a reference specification is applied, the checker shall evaluate
-  the certificate chain against each reference specification that is applied with it.
-    - Rationale: A device vendor who selects a reference specification does not then need to
-      select as well each specification that it requires of every device that conforms to it.
+- `Content_Applied_With`: While a reference specification is applied, the checker shall evaluate the
+  certificate chain against each reference specification that is applied with it.
+    - Rationale: A device vendor who selects a reference specification does not then need to select
+      as well each specification that it requires of every device that conforms to it.
 - `Content_Disable_Rule`: The checker shall allow the user to disable a rule by its identifier.
     - Rationale: A device vendor can decide not to follow a requirement of a reference
       specification, for example where two specifications conflict.
 - `Content_Disable_Rule_Certificate`: The checker shall allow the user to disable a rule by its
   identifier for a certificate in the chain that the user specifies or for a declared trust anchor.
     - Rationale: Individual certificates within a certificate chain can be generated by different
-      components, and so a device vendor might need to disable a rule for some certificates and
-      not for others. The checker evaluates a declared trust anchor as well, according to
+      components, and so a device vendor might need to disable a rule for some certificates and not
+      for others. The checker evaluates a declared trust anchor as well, according to
       `Chain_Trust_Anchor_Content`.
 - `Content_Rule_Disabled`: When the user disables a rule, the checker shall report that the rule is
   disabled and report no finding of that rule as an error, as a warning, or as not evaluated.
-    - Rationale: The report states each disabled rule, so that a report without errors is not
-      taken to cover a rule that was not evaluated.
+    - Rationale: The report states each disabled rule, so that a report without errors is not taken
+      to cover a rule that was not evaluated.
 - `Content_Rule_Disabled_Certificate`: When the user disables a rule for a certificate in the chain
   or for a declared trust anchor, the checker shall report that the rule is disabled for it and
   report no finding of that rule that applies to it as an error, as a warning, or as not evaluated.
@@ -471,11 +471,11 @@ warning, not evaluated, or information.
 - `Report_All`: The checker shall report every violation that it detects during an evaluation.
     - Rationale: A device vendor that corrects one violation should not have to run the checker
       again to discover the next one.
-- `Report_Finding`: The checker shall identify, for each finding, its severity and the
-  certificate, declared trust anchor, other part of the input, or certificate chain as a whole that
-  it applies to and, for each finding that a rule produced, the rule, the reference specification
-  and clause that the rule is drawn from, and each version of that reference specification under
-  which the rule produced the finding.
+- `Report_Finding`: The checker shall identify, for each finding, its severity and the certificate,
+  declared trust anchor, other part of the input, or certificate chain as a whole that it applies to
+  and, for each finding that a rule produced, the rule, the reference specification and clause that
+  the rule is drawn from, and each version of that reference specification under which the rule
+  produced the finding.
 - `Report_Finding_Issuer`: When a finding concerns whether a certificate matches its issuer, the
   checker shall identify the certificate, and not another certificate, a declared trust anchor, or
   the certificate chain as a whole, as what the finding applies to.
@@ -506,16 +506,15 @@ warning, not evaluated, or information.
   implies and does not state as a requirement or as a recommendation, the checker shall report the
   finding as a warning.
     - Rationale: A reference specification can imply a property of a certificate chain without
-      stating it, such as an order of certificates that follows from its definitions. The finding
-      is not an error, because the specification does not require the property.
+      stating it, such as an order of certificates that follows from its definitions. The finding is
+      not an error, because the specification does not require the property.
 - `Report_Not_Evaluated`: If the checker cannot evaluate a rule, then the checker shall report the
   rule as not evaluated and identify the reason.
     - Rationale: A rule that is skipped without notice gives false assurance. Reasons include a
       context item that has no value, an algorithm that the checker does not implement, and a
       certificate that cannot be decoded.
-- `Report_Information`: When the checker reports a context value, a certificate role, an
-  assumption that it made, or a rule that the user disabled, the checker shall report it as
-  information.
+- `Report_Information`: When the checker reports a context value, a certificate role, an assumption
+  that it made, or a rule that the user disabled, the checker shall report it as information.
 - `Report_Context`: The checker shall include in its report the value that it used for each context
   item and whether that value was declared, inferred, or a default.
     - Rationale: The context includes the reference specifications that were applied, the versions
@@ -531,11 +530,11 @@ warning, not evaluated, or information.
       was not evaluated, or a signature that was not verified, as a success. Nor could it tell an
       evaluation in which the user disabled a rule from one in which every rule was enabled.
 - `Report_Warnings_As_Errors`: When the user requests that warnings are treated as errors, the
-  checker shall determine which case of `Report_Result` applies as if each finding that is
-  reported as a warning were reported as an error.
+  checker shall determine which case of `Report_Result` applies as if each finding that is reported
+  as a warning were reported as an error.
     - Rationale: A device vendor can hold its certificate chains to the recommendations of the
-      reference specifications as well as to their requirements. The severity of each finding in
-      the report is not changed.
+      reference specifications as well as to their requirements. The severity of each finding in the
+      report is not changed.
 - `Report_List_Rules`: When the user requests a list of rules, the checker shall list every rule
   that it implements together with the reference specification, version, and clause that each rule
   is drawn from.
@@ -554,9 +553,9 @@ warning, not evaluated, or information.
   cannot be performed, together with the reason, and end the evaluation.
     - Rationale: A limit bounds the time and the memory that an evaluation takes. A certificate
       chain of a device is far smaller than a reasonable limit.
-- `Operation_Certificate_Limit`: If a certificate exceeds a limit that the checker documents on
-  the depth to which its encoding is nested, then the checker shall treat the certificate as one
-  that cannot be decoded.
+- `Operation_Certificate_Limit`: If a certificate exceeds a limit that the checker documents on the
+  depth to which its encoding is nested, then the checker shall treat the certificate as one that
+  cannot be decoded.
     - Rationale: `Input_Malformed_Certificate` then applies, and the other certificates are still
       evaluated.
 - `Operation_Deterministic`: While the validation time is declared, the checker shall produce the
@@ -578,8 +577,8 @@ implements.
     - Rationale: This requirement concerns the effect of a new rule on the other rules. A rule that
       is found to be incorrect can still be corrected.
 - `Extend_Version`: When a version of a reference specification is added to the checker, the checker
-  shall continue to produce the same findings for the versions of that specification that it
-  already implements.
+  shall continue to produce the same findings for the versions of that specification that it already
+  implements.
     - Rationale: A device conforms to the version of a specification that was current when the
       device was designed, and it remains in service after that version has been superseded.
 - `Extend_Specification`: When a reference specification is added to the checker, the checker shall
