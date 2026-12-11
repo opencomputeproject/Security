@@ -347,6 +347,14 @@ value.
   certificate in the chain as the trust anchor and report that it did so.
     - Rationale: A device vendor often checks a certificate chain before the root certificate is
       available. The report states which certificate the chain was validated against.
+- `Chain_Trust_Anchor_In_Chain`: While the declared trust anchor is identical to the first
+  certificate in the chain, the checker shall treat that certificate as the trust anchor.
+    - Rationale: An SPDM certificate chain begins with its root certificate, which the user can also
+      declare as the trust anchor. The certificate is then the trust anchor, as it is when no trust
+      anchor is declared according to `Chain_No_Trust_Anchor`, and not a certificate that follows
+      it. Processed as a certificate that follows the trust anchor, a root certificate without a
+      certificate policies extension would make the valid policy tree NULL, as RFC 5280, section
+      6.1.3, step (e), has no exception for a self-issued certificate.
 - `Chain_Trust_Anchor_Content`: The checker shall evaluate the encoding and content of the trust
   anchor as it evaluates those of a certificate in the chain.
     - Rationale: The certification path validation procedure takes the trust anchor as an input and
@@ -365,9 +373,13 @@ value.
       its constraints without disabling a rule. These are the extensions with which a certificate
       constrains the certificates that follow it, in section 6.1.4, steps (g), (i), (j), and (m).
       The `inhibitPolicyMapping` and inhibit anyPolicy values of the trust anchor change the valid
-      policy tree only as the certificates that follow it are processed. A constraint of the trust
-      anchor that cannot be corrected is waived by disabling the rule for the trust anchor,
-      according to `Content_Disable_Rule_Certificate`.
+      policy tree only as the certificates that follow it are processed. A `pathLenConstraint`
+      value, a name constraints extension, or a `requireExplicitPolicy` value of the trust anchor
+      that cannot be corrected is waived by disabling the rule for the trust anchor, according to
+      `Content_Disable_Rule_Certificate`. The `inhibitPolicyMapping` and inhibit anyPolicy values of
+      the trust anchor produce no finding of their own, and they affect only a finding of a
+      `requireExplicitPolicy` value, which applies to the certificate or the trust anchor that has
+      that value.
 - `Chain_Trust_Anchor_Policy_Tree`: The checker shall build the valid policy tree from the
   certificates that follow the trust anchor, beginning with a single node whose valid policy is
   anyPolicy.
