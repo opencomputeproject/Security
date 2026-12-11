@@ -308,9 +308,11 @@ value.
       subtrees and the union of the excluded subtrees of the name constraints extensions, and so a
       constraint that is not met would hide whether the others are met. A certificate chain meets
       each of these constraints separately exactly when it meets their combination, and so the
-      checker reports a violation for exactly the certificate chains that the procedure rejects. A
-      device vendor that disables the rule for a certificate whose constraint is not met then still
-      learns whether the constraints of the other certificates are met.
+      checker reports a violation for exactly the certificate chains that the procedure rejects,
+      with the constraints of the trust anchor applied according to
+      `Chain_Trust_Anchor_Constraints`. A device vendor that disables the rule for a certificate
+      whose constraint is not met then still learns whether the constraints of the other
+      certificates are met.
 - `Chain_Path_Constraint_Policy`: The checker shall determine whether the certificate chain meets
   the `requireExplicitPolicy` value of each certificate separately from the `requireExplicitPolicy`
   values of the other certificates, and with the valid policy tree that the certification path
@@ -325,7 +327,8 @@ value.
       `requireExplicitPolicy` value could be met by a certificate chain that the procedure rejects.
       A certificate chain meets each `requireExplicitPolicy` value separately, with the same tree,
       exactly when it meets their combination, and so the checker reports a violation for exactly
-      the certificate chains that the procedure rejects.
+      the certificate chains that the procedure rejects, with the constraints of the trust anchor
+      applied according to `Chain_Trust_Anchor_Constraints`.
 - `Chain_Path_Validation_Inputs`: The checker shall perform the certification path validation
   procedure with a user-initial-policy-set that contains only the value any-policy, with
   initial-policy-mapping-inhibit, initial-explicit-policy, and initial-any-policy-inhibit not set,
@@ -447,10 +450,10 @@ warning, not evaluated, or information.
     - Rationale: A device vendor that corrects one violation should not have to run the checker
       again to discover the next one.
 - `Report_Finding`: The checker shall identify, for each finding, its severity and the
-  certificate, declared trust anchor, or other part of the input that it applies to and, for each
-  finding that a rule produced, the rule, the reference specification and clause that the rule is
-  drawn from, and each version of that reference specification under which the rule produced the
-  finding.
+  certificate, declared trust anchor, other part of the input, or certificate chain as a whole that
+  it applies to and, for each finding that a rule produced, the rule, the reference specification
+  and clause that the rule is drawn from, and each version of that reference specification under
+  which the rule produced the finding.
 - `Report_Finding_Issuer`: When a finding concerns whether a certificate matches its issuer, the
   checker shall identify the certificate, and not another certificate, a declared trust anchor, or
   the certificate chain as a whole, as what the finding applies to.
@@ -579,12 +582,5 @@ resolution or a decision to record it in the rules, before the corresponding rul
 
 ### Other
 
-- Attestation of System Components version 1.0 is the published version. Version 1.1 is under
-  development and adds requirements on SPDM. The version or versions that the checker applies need
-  to be decided.
-- The CNSA Suite has the versions 1.0 and 2.0. RFC 8603 states the requirements of version 1.0 for
-  certificates, and the corresponding document for version 2.0 is an Internet-Draft. The version or
-  versions that the checker applies need to be decided, as does the version that the checker
-  applies with Attestation of System Components.
 - Whether a user can add rules to the checker without a new release of the checker, for example for
   a vendor-specific certificate profile.
