@@ -63,9 +63,9 @@ devices that are already in service.
 
 # Revision History
 
-| Revision | Date       | Description    |
-| :------- | :--------- | :------------- |
-| 0.1      | 2026-11-23 | Initial draft. |
+| Revision | Date        | Description    |
+| :------- | :---------- | :------------- |
+| 0.1      | 23-Nov-2026 | Initial draft. |
 
 Table: Revision History {#tbl:revision-history}
 
@@ -73,12 +73,13 @@ Table: Revision History {#tbl:revision-history}
 
 Device vendors generate certificate chains that must satisfy several specifications at once,
 including IETF RFC 5280 [@{ietf-rfc5280}], DMTF SPDM [@{dmtf-dsp0274}], and the TCG DICE
-specifications. A certificate chain that violates one of these specifications, for example through a
-missing or incorrectly encoded extension, is often discovered late, when a Verifier rejects the
-certificate chain of a device that has already been manufactured. This document specifies high-level
-requirements for a certificate chain checker, named `ocp-certificate-chain-checker`, that a device
-vendor can run on a certificate chain to find such violations before a device ships, or before an
-update to a device that alters its certificate chain is released.
+specifications [@{tcg-dice}]. A certificate chain that violates one of these specifications, for
+example through a missing or incorrectly encoded extension, is often discovered late, when a
+Verifier rejects the certificate chain of a device that has already been manufactured. This document
+specifies high-level requirements for a certificate chain checker, named
+`ocp-certificate-chain-checker`, that a device vendor can run on a certificate chain to find such
+violations before a device ships, or before an update to a device that alters its certificate chain
+is released.
 
 The checker is standalone, meaning that the certificate chain itself is its primary input and that
 it does not need access to the device that contains the certificate chain.
@@ -124,9 +125,9 @@ specification is applied in one or more of the following ways:
 - When selected. A specification that governs only the devices that claim conformance to it is
   applied when the user selects it. Such specifications include those of a protocol that conveys
   certificate chains, such as SPDM [@{dmtf-dsp0274}], those of the certificates that convey the
-  identity and attestation of a device, such as the TCG DICE specifications, and those of the
-  requirements on the certificate chains of a class of devices, such as OCP Attestation of System
-  Components [@{ocp-attestation}].
+  identity and attestation of a device, such as the TCG DICE specifications [@{tcg-dice}], and those
+  of the requirements on the certificate chains of a class of devices, such as OCP Attestation of
+  System Components [@{ocp-attestation}].
 - With another specification. A specification that another reference specification requires of every
   device that conforms to it is applied whenever that specification is applied. For example,
   Attestation of System Components requires the keys of a device to follow the NSA Commercial
