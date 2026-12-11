@@ -316,7 +316,7 @@ value.
 - `Chain_Path_Constraint_Policy`: The checker shall determine whether the certificate chain meets
   the `requireExplicitPolicy` value of each certificate separately from the `requireExplicitPolicy`
   values of the other certificates, and with the valid policy tree that the certification path
-  validation procedure builds from every certificate.
+  validation procedure builds from every certificate that follows the trust anchor.
     - Source: [@{ietf-rfc5280}], sections 6.1.3, 6.1.4, and 6.1.5.
     - Rationale: The procedure in RFC 5280 keeps the least of the `requireExplicitPolicy` values in
       `explicit_policy`, and so a value that is not met would hide whether the others are met. The
@@ -345,23 +345,45 @@ value.
     - Rationale: A device vendor often checks a certificate chain before the root certificate is
       available. The report states which certificate the chain was validated against.
 - `Chain_Trust_Anchor_Content`: The checker shall evaluate the encoding and content of the trust
-  anchor as it evaluates those of a certificate in the chain, whether the trust anchor is declared
-  or is the first certificate in the chain.
+  anchor as it evaluates those of a certificate in the chain.
     - Rationale: The certification path validation procedure takes the trust anchor as an input and
       does not evaluate its content, and so a trust anchor that violates a reference specification
       would otherwise not be reported. A certificate chain can begin below the root certificate,
       which is then available to the checker only as a declared trust anchor.
-- `Chain_Trust_Anchor_Constraints`: The checker shall apply the constraints that the trust anchor
-  imposes on the certificates that follow it, as it applies those of a certificate in the chain,
-  whether the trust anchor is declared or is the first certificate in the chain.
-    - Source: [@{ietf-rfc5280}], section 6.2.
+- `Chain_Trust_Anchor_Constraints`: The checker shall apply the `pathLenConstraint` value of the
+  basic constraints extension, the name constraints extension, the policy constraints extension, and
+  the inhibit anyPolicy extension of the trust anchor to the certificates that follow it, as it
+  applies those of a certificate in the chain.
+    - Source: [@{ietf-rfc5280}], sections 6.1.4 and 6.2.
     - Rationale: The certification path validation procedure takes only the name and the public key
       of the trust anchor as inputs, and RFC 5280 leaves processing the constraints of a trust
       anchor certificate to the implementation. If the checker ignored them, a device vendor that
       declared a certificate as the trust anchor, such as one that is generated in ROM, would remove
-      its constraints without disabling a rule. A constraint of the trust anchor that cannot be
-      corrected is waived by disabling the rule for the trust anchor, according to
-      `Content_Disable_Rule_Certificate`.
+      its constraints without disabling a rule. These are the extensions with which a certificate
+      constrains the certificates that follow it, in section 6.1.4, steps (g), (i), (j), and (m).
+      The `inhibitPolicyMapping` and inhibit anyPolicy values of the trust anchor change the valid
+      policy tree only as the certificates that follow it are processed. A constraint of the trust
+      anchor that cannot be corrected is waived by disabling the rule for the trust anchor,
+      according to `Content_Disable_Rule_Certificate`.
+- `Chain_Trust_Anchor_Policy_Tree`: The checker shall build the valid policy tree from the
+  certificates that follow the trust anchor, beginning with a single node whose valid policy is
+  anyPolicy.
+    - Source: [@{ietf-rfc5280}], sections 6.1.2 and 6.1.3.
+    - Rationale: The certification path validation procedure begins the valid policy tree with a
+      single node whose valid policy is anyPolicy, and it processes the certificate policies and
+      the policy mappings of the certificates in the certification path, which does not include
+      the trust anchor. The certificate policies extension and the policy mappings extension of
+      the trust anchor, whether present or absent, therefore do not change the valid policy tree.
+      Where the trust anchor contains the certificate policies extension, the extension would
+      limit the policies that are valid for the certificate chain, which
+      `Chain_Path_Validation_Inputs` does not do. Where it does not, processing it as a
+      certificate in the chain would make the valid policy tree NULL (section 6.1.3, step (e)),
+      and no `requireExplicitPolicy` value that requires an explicit policy could then be met.
+    - Example: Where a device vendor declares an intermediate certificate as the trust anchor, such
+      as one that is generated in ROM, neither the certificate policies extension of that
+      certificate nor its absence makes the valid policy tree NULL for the certificates that follow
+      it, and its policy constraints extension still applies, according to
+      `Chain_Trust_Anchor_Constraints`.
 - `Chain_Validation_Time`: When the user declares a validation time, the checker shall evaluate
   certificate validity periods at the declared time.
 - `Chain_No_Validation_Time`: While no validation time is declared, the checker shall use the time
